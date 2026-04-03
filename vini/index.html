@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Aniversário 🎉</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="balloons">
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+</div>
+
+<header>
+  <h1>🎉 Feliz Aniversário Vini! 🎂</h1>
+  <p>
+
+19 anos — uma fase linda, cheia de sonhos, descobertas e possibilidades. Que você continue sendo esse menino cheio de vida, com um coração leve e uma vontade enorme de conquistar o mundo.
+
+Que nunca te falte coragem para correr atrás dos seus sonhos, nem fé para acreditar que tudo é possível. Aproveite cada momento, aprenda com cada experiência e nunca deixe de ser essa pessoa especial que ilumina a vida de quem está por perto.
+
+Que esse novo ciclo venha repleto de conquistas, alegrias, novas oportunidades e muitas histórias boas pra contar.
+
+Parabéns pelos seus 19 anos! 🎂🚀 💖</p>
+</header>
+
+<!-- PLAYER -->
+<div class="musica-container">
+  <button onclick="toggleMusica()">🎵 Tocar Música</button>
+</div>
+
+<!-- PLAYER -->
+<audio id="player" loop>
+  <source src="musica.mpeg" type="audio/mpeg">
+</audio>
+
+<section>
+  <h2 class="titulo">📸 Momentos Especiais</h2>
+  <div class="galeria">
+    <img src="1.jpeg">
+    <img src="2.jpeg">
+    <img src="3.jpeg">  
+    <img src="4.jpeg">  
+    <img src="5.jpeg">  
+    <img src="6.jpeg">  
+    <img src="7.jpeg">  
+    <img src="8.jpeg">  
+    <img src="9.jpeg">  
+    <img src="10.jpeg">  
+    <img src="11.jpeg">  
+    <img src="12.jpeg">  
+    <img src="13.jpeg">  
+    <img src="14.jpeg">  
+    <img src="15.jpeg">  
+    <img src="16.jpeg">  
+    <img src="17.jpeg">  
+    <img src="18.jpeg">  
+    <img src="19.jpeg">  
+    <img src="20.jpeg">  
+</div>
+</section>
+
+<section class="mensagens">
+  <h2>💌 Mensagens</h2>
+  <textarea id="msg" placeholder="Escreva algo especial..."></textarea>
+  <button onclick="addMsg()">Enviar</button>
+
+  <div id="lista"></div>
+</section>
+
+<footer>
+  Feito com ❤️ para um dia inesquecível
+</footer>
+
+<script>
+  function addMsg() {
+    const input = document.getElementById("msg");
+    const lista = document.getElementById("lista");
+
+    if (input.value.trim() !== "") {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerText = input.value;
+      lista.appendChild(div);
+      input.value = "";
+    }
+  }
+
+  function toggleMusica() {
+    const player = document.getElementById("player");
+    const botao = document.querySelector(".musica-container button");
+
+    if (player.paused) {
+      player.play();
+      botao.innerText = "⏸️ Pausar Música";
+    } else {
+      player.pause();
+      botao.innerText = "🎵 Tocar Música";
+    }
+  }
+</script>
+
+</body>
+</html>
